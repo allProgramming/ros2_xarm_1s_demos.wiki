@@ -80,6 +80,18 @@ Essentially follow the manufacturer's videos:
    * If the arm was assembled successfully, then it should not move much as all
      * If, after moving into the intended-"neutral" state, any joint is significantly misaligned, remove the appropriate screws from the offending servo horns, move the bracket to its proper place, and reinstall the screws - then, repeat this test to validate / confirm your changes
 
+### Perception
+#### Instructions
+* On the "VL53L5CX ToF Imager" board, peal off the two (2) stickers that are covering:
+  1. The port on the back of the sensor (where “qwiic” is labeled on the opposite side)
+  2. The sensor imager (in between the "qwiic" and "SparkFun" labels)
+* Connect the I2C Qwiic cable between the "VL53L5CX ToF Imager" board and the "SparkFun Thing Plus ESP32 USB-C" board (like [this image](https://m.media-amazon.com/images/I/31L7brwK8GL.jpg))
+* Replicate what is shown in the following image, by: looking at servo 1, removing the upper-left and lower-right screws, wrapping the I2C Qwiic cable around the gripper-side, reinserting the lower-right screw while also going through a hole from the Thing Plus board, and reinserting the upper-left screw including some spacer (such as 2 twisty ties left-over from the xArm assembly) while also going through the lower-left hole on the Imager board - see this image...
+
+> NOTE: The location and orientation of the Imager board is important, as it is modeled in software / ROS
+
+<img src="https://github.com/allProgramming/ros2_xarm_1s_demos/assets/7375715/eed90973-64fc-4d7b-be52-5b2eebb7c2e5" alt="Imager and Thing Plus mounted onto servo 1 using existing screws" width="1024" />
+
 ## Software Setup
 * Setup Ubuntu 22 VM (Virtual Machine) in UTM, following [these instructions](https://medium.com/geekculture/virtualization-on-apple-mac-m1-4cbfb809bb89), specifically:
   * Downloading [Ubuntu Jammy 22.04 Server for ARM](https://cdimage.ubuntu.com/releases/22.04/release/ubuntu-22.04.2-live-server-arm64.iso?_ga=2.174404450.1910438372.1686692641-691915132.1684358619)
