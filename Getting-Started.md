@@ -93,6 +93,11 @@ Essentially follow the manufacturer's videos:
 <img src="https://github.com/allProgramming/ros2_xarm_1s_demos/assets/7375715/eed90973-64fc-4d7b-be52-5b2eebb7c2e5" alt="Imager and Thing Plus mounted onto servo 1 using existing screws" width="1024" />
 
 ## Software Setup
+
+### Operating System + ROS
+
+First, we need an environment that can run ROS (best supported by Ubuntu)...
+
 * Setup Ubuntu 22 VM (Virtual Machine) in UTM, following [these instructions](https://medium.com/geekculture/virtualization-on-apple-mac-m1-4cbfb809bb89), specifically:
   * Downloading [Ubuntu Jammy 22.04 Server for ARM](https://cdimage.ubuntu.com/releases/22.04/release/ubuntu-22.04.2-live-server-arm64.iso?_ga=2.174404450.1910438372.1686692641-691915132.1684358619)
   * Downloading [UTM](https://github.com/utmapp/UTM/releases/latest/download/UTM.dmg), then installing and opening it
@@ -101,5 +106,20 @@ Essentially follow the manufacturer's videos:
     * Storage: 48 GB
     * 1 Shared Folder / Directory (ex. "~/Ubuntu VM Share")
   * Completing the instructions (from the link above) by: installing Ubuntu, restarting the VM, and installing the desktop GUI
+* Within the Ubuntu VM, open the Terminal app, and run the following commands:
+  * `sudo apt install spice-vdagent spice-webdavd`  # For copy/paste between host and VM
+  * `sudo apt install gnome-shell-extension-ubuntu-dock`  # Adds the dock to the desktop
+  * `gsettings set org.gnome.mutter overlay-key 'Super_R'`  # Replaces left meta key with right, for showing the global menu (since left-meta + tab is used on Mac to switch between apps)
+  * `echo "share /media/share 9p trans=virtio,version=9p2000.L,rw,_netdev,nofail 0 0" | sudo tee -a /etc/fstab`  # Causes shared directory to always be mounted on start-up
+  * sudo apt install python3-pip  # Required for installing Python dependencies
+* Optionally, disable popup toast notifications in Ubuntu (I found them annoying):
+  * Open Settings
+  * Select Notifications
+  * Enable “Do Not Disturb”
+* Restart the Ubuntu VM, and continue the rest of the instructions in the VM
+* Install ROS2 Humble by following [these instructions](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debians.html)
+* In the Terminal, enter the following command: `echo 'source /opt/ros/humble/setup.bash' >> ~/.bashrc`
+* Install Colcon by following [these instructions](https://docs.ros.org/en/foxy/Tutorials/Beginner-Client-Libraries/Colcon-Tutorial.html#install-colcon)
+* Setup USB sharing by following [these instructions](https://docs.getutm.app/settings-qemu/input/#usb-sharing)
 
 **...THE REST OF THE INSTRUCTIONS TO-COME, LATER.**
